@@ -35,6 +35,11 @@ private:
 
     static LRESULT CALLBACK unifiedMiddleClickProc(int nCode, WPARAM wParam, LPARAM lParam);
 
+    /**
+     * @brief 发送回车键
+     */
+    static void sendReturnKeyViaSendInput();
+
 private:
     HHOOK mhUnifiedMiddleClickHook;
     DWORD mdwLastMButtonDownTime = 0;

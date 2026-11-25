@@ -74,6 +74,19 @@ void FrameworkMiddleClickManager::stopUnifiedMiddleClickProc()
     }
 }
 
+void FrameworkMiddleClickManager::sendReturnKeyViaSendInput()
+{
+    INPUT inputs[2] = {};
+    inputs[0].type = INPUT_KEYBOARD;
+    inputs[0].ki.wVk = VK_RETURN;
+
+    inputs[1].type = INPUT_KEYBOARD;
+    inputs[1].ki.wVk = VK_RETURN;
+    inputs[1].ki.dwFlags = KEYEVENTF_KEYUP;
+
+    ::SendInput(2, inputs, sizeof(INPUT));
+}
+
 LRESULT CALLBACK FrameworkMiddleClickManager::unifiedMiddleClickProc(int nCode, WPARAM wParam, LPARAM lParam)
 {
     if (nCode == HC_ACTION)
@@ -126,8 +139,7 @@ LRESULT CALLBACK FrameworkMiddleClickManager::unifiedMiddleClickProc(int nCode, 
                 UtilAcadVar::getVar(L"CMDACTIVE", cmdActive);
                 if (cmdActive > 0 && dwDuration < instance.mdCmdMiddleClickDownUpInterval)
                 {
-                    static FrameworkCommands::CommandList space = { L"" };
-                    FrameworkCommands::executeCommand(space, false);
+                    FrameworkMiddleClickManager::sendReturnKeyViaSendInput();
 
                     CAcModuleResourceOverride resOverride;
                     acutPrintf(_(L"\n检测到命令状态鼠标中键点击，已触发回车按键\n"));
