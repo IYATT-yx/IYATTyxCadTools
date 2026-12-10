@@ -112,4 +112,10 @@ export namespace FrameworkCommands
 	 * @param pDoc 文档指针
 	 */
 	void executeCommand(const FrameworkCommands::CommandList& cmdList, bool usePrefix = true, AcApDocument* pDoc = nullptr);
+
+	/**
+	 * @brief 提取当前激活命令名称
+	 * @return 当前激活命令名称
+	 */
+	AcString extractActiveCommandName();
 };

@@ -20,6 +20,7 @@ import UiFileDialog;
 import UtilGeometricTolerance;
 import UtilText;
 import UtilString;
+import UtilDimOrdLoopReactor;
 
 namespace
 {
@@ -337,6 +338,33 @@ namespace
 		);
 	}
 
+	DimOrdLoopReactor* dimOrdChainPtr = nullptr;
+
+	void cmdDimOrdLoop()
+	{
+		if (DimOrdLoopReactor::consumeRefreshLastCmdOnce())
+		{
+			return;
+		}
+
+		AcApDocument* pDoc = acDocManager->curDocument();
+		if (!pDoc)
+		{
+			return;
+		}
+
+		AcString currentCmdName = FrameworkCommands::extractActiveCommandName();
+
+		if (dimOrdChainPtr)
+		{
+			delete dimOrdChainPtr;
+			dimOrdChainPtr = nullptr;
+		}
+
+		dimOrdChainPtr = new DimOrdLoopReactor(pDoc, currentCmdName);
+		dimOrdChainPtr->start();
+	}
+
 	FrameworkCommands::AutoRegister ar =
 	{
 		{ L"yxDimSolidB", []() { return _(L"尺寸固化(批量)"); }, FrameworkCommands::CommandFlags::PickRedraw, []() { cmdDimensionSolidify(UiUniversalPicker::SelectMode::Batch); } },
@@ -359,5 +387,6 @@ namespace
 		{ L"yxDimUnrefI", []() { return _(L"取消参考尺寸括号(立即)"); }, FrameworkCommands::CommandFlags::PickRedraw,[]() { cmdUnsetRefDim(UiUniversalPicker::SelectMode::Immediate); } },
 		{ L"yxDimExpB", []() { return _(L"提取标注到CSV文件(批量)"); }, FrameworkCommands::CommandFlags::Base, []() { cmdExtractAnnotations(UiUniversalPicker::SelectMode::Batch); } },
 		{ L"yxDimExpI", []() { return _(L"提取标注到CSV文件(立即)"); }, FrameworkCommands::CommandFlags::Base,[]() { cmdExtractAnnotations(UiUniversalPicker::SelectMode::Immediate); } },
+		{ L"yxOrdLoop", []() { return _(L"坐标连续标注"); }, FrameworkCommands::CommandFlags::PickRedraw, cmdDimOrdLoop },
 	};
 }

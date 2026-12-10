@@ -238,6 +238,9 @@
     <ClCompile Include="UtilSystem.cpp">
       <Filter>Utils</Filter>
     </ClCompile>
+    <ClCompile Include="UtilDimOrdLoopReactor.ixx">
+      <Filter>Utils</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="DocData.h">

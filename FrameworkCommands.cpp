@@ -80,6 +80,26 @@ namespace FrameworkCommands
 		return true;
 	}
 
+	AcString extractActiveCommandName()
+	{
+		resbuf rb{};
+		if (acedGetVar(L"CMDNAMES", &rb) != RTNORM)
+		{
+			return AcString(L"");
+		}
+
+		AcString result;
+		if (rb.restype == RTSTR && rb.resval.rstring != nullptr)
+		{
+			const ACHAR* rawStr = rb.resval.rstring;
+			const ACHAR* lastComma = wcsrchr(rawStr, L',');
+			result = (lastComma != nullptr) ? (lastComma + 1) : rawStr;
+			result.trim();
+			free(rb.resval.rstring);
+		}
+		return result;
+	}
+
 	void executeCommand(const FrameworkCommands::CommandList& cmdList, bool usePrefix, AcApDocument* pDoc)
 	{
 		if (cmdList.empty())
