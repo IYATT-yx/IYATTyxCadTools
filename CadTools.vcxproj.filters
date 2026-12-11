@@ -238,8 +238,11 @@
     <ClCompile Include="UtilSystem.cpp">
       <Filter>Utils</Filter>
     </ClCompile>
-    <ClCompile Include="UtilDimOrdLoopReactor.ixx">
-      <Filter>Utils</Filter>
+    <ClCompile Include="FrameworkLoopReactor.ixx">
+      <Filter>Framework</Filter>
+    </ClCompile>
+    <ClCompile Include="FrameworkLoopReactor.cpp">
+      <Filter>Framework</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

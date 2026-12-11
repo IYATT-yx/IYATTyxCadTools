@@ -11,6 +11,8 @@
     </ProjectConfiguration>
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="FrameworkLoopReactor.cpp" />
+    <ClCompile Include="FrameworkLoopReactor.ixx" />
     <ClCompile Include="UtilAcadVar.ixx" />
     <ClCompile Include="acrxEntryPoint.cpp" />
     <ClCompile Include="FrameworkActivityInsightsManager.cpp">
@@ -48,7 +50,6 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
     <ClCompile Include="UtilConstants.ixx" />
-    <ClCompile Include="UtilDimOrdLoopReactor.ixx" />
     <ClCompile Include="UtilEntity.cpp" />
     <ClCompile Include="UtilEntity.ixx" />
     <ClCompile Include="UtilGeom.cpp" />
